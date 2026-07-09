@@ -30,7 +30,7 @@ def busqueda_precio(p_min, p_max, inventario, productos):
         precio = inventario[clave][0]
         stock = inventario[clave][1]
         if (precio >= p_min and precio <= p_max and stock > 0):
-            producto = productos[clave][0]
+            producto = productos[clave][0] + "--" + clave
             resultados.append(producto)
     if len(resultados) == 0:
         print("No hay productos en ese rango de precios.")
@@ -103,7 +103,7 @@ def agregar_componente(codigo, descripcion, categoria, tipo_componente, fabrican
             es_digital_bool = True
         else:
             es_digital_bool = False
-        productos[codigo.upper()] = [descripcion,codigo,categoria,tipo_componente,fabricante,es_digital_bool,proveedor]
+        productos[codigo.upper()] = [descripcion,categoria,tipo_componente,fabricante,es_digital_bool,proveedor]
         inventario[codigo.upper()] = [precio, stock]
         return True
 def eliminar_componente(codigo, inventario, productos):
@@ -166,7 +166,7 @@ def main():
                     continue
                 tipo_componente = input("Ingrese el tipo de componente del producto: ")
                 if not validar_tipo_componente(tipo_componente):
-                    print("Error: debe ingresar le tipo de componente del producto (cabe,placa,resistencia,etc)")
+                    print("Error: debe ingresar el tipo de componente del producto (cable,placa,resistencia,etc)")
                     continue
                 fabricante = input("Ingrese el fabricante del producto: ")
                 if not validar_fabricante(fabricante):
@@ -184,7 +184,7 @@ def main():
                     precio = int(input("Ingrese el precio del producto: "))
                     stock = int(input("Ingrese el stock del producto: "))
                     if validar_precio(precio) and validar_stock(stock):
-                        agregar_componente(codigo, descripcion, categoria, tipo_componente, fabricante, es_digital, proveedor, precio, stock, inventario, productos)
+                        agregar_componente(descripcion, categoria, tipo_componente, fabricante, es_digital, proveedor, precio, stock, inventario, productos)
                         print("Componente agregado")
                     else:
                         print("El código ya existe")
