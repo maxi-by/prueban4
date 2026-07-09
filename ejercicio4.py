@@ -116,3 +116,9 @@ def agregar_componente(codigo, descripción, categoría, tipo_componente, fabric
         productos[codigo.upper()] = [descripción,codigo,categoría,tipo_componente,fabricante,es_digital_bool,proveedor]
         inventario[codigo.upper()] = [precio, stock]
         return True
+def eliminar_componente(codigo, inventario, productos):
+    if buscar_codigo(codigo, inventario):
+        productos.pop(codigo)
+        inventario.pop(codigo)
+        return True
+    return False
